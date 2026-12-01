@@ -41,6 +41,14 @@ for the warmer run of the year.
 Reload with **Cmd+Shift+,** (macOS) or **Ctrl+Shift+,** (Linux). `ghostty
 +list-themes` should show all four, marked `(user)`.
 
+### Claude Code
+
+Claude Code draws its UI in its own truecolor theme, not the terminal palette, and
+defaults to `dark` when no theme is set. Under a light season that renders some text,
+such as the question prompts, pure white on the light background. Set its theme to
+**Auto (match terminal)** with `/theme`, or `"theme": "auto"` in `~/.claude.json`, so
+it follows Ghostty when the light/dark pair switches.
+
 ## What each file sets
 
 The sixteen `palette` entries come straight from the `ansiColors` block in
