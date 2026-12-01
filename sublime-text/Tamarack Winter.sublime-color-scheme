@@ -2,27 +2,27 @@
     "name": "Tamarack Winter",
     "author": "Tamarack",
     "variables": {
-        "ember": "#DF9960",
-        "amber": "#D3B163",
-        "moss": "#AFB853",
-        "fern": "#81C165",
-        "juniper": "#44BB9D",
-        "creek": "#5EB2BF",
-        "slate": "#8BA6BD",
-        "clay": "#CD796A",
-        "chokeberry": "#B48AA8",
-        "text": "#DFE5DC",
-        "subtext1": "#B8C4BB",
-        "subtext0": "#98A69D",
-        "overlay2": "#7A8880",
-        "overlay1": "#5F6E64",
-        "overlay0": "#47564C",
-        "surface2": "#313F37",
-        "surface1": "#26322B",
-        "surface0": "#1C2620",
-        "base": "#131A16",
-        "mantle": "#0E1411",
-        "crust": "#0A0F0C",
+        "ember": "#E49861",
+        "amber": "#D3A14E",
+        "moss": "#ABB100",
+        "fern": "#57C021",
+        "juniper": "#00C096",
+        "creek": "#00BBCA",
+        "slate": "#7DB0D4",
+        "clay": "#EE917E",
+        "elderberry": "#B0A0E3",
+        "text": "#CFDCDF",
+        "subtext1": "#B5C2C5",
+        "subtext0": "#A0ACAF",
+        "overlay2": "#6A7D82",
+        "overlay1": "#56686D",
+        "overlay0": "#435559",
+        "surface2": "#233F46",
+        "surface1": "#18343A",
+        "surface0": "#0C282F",
+        "base": "#001B21",
+        "mantle": "#001419",
+        "crust": "#000D11",
         "hero": "var(juniper)"
     },
     "globals": {
@@ -135,37 +135,37 @@
         {
             "name": "Built-in constant",
             "scope": "constant.language",
-            "foreground": "var(chokeberry)"
+            "foreground": "var(elderberry)"
         },
         {
             "name": "Other constant",
             "scope": "constant.other",
-            "foreground": "var(chokeberry)"
+            "foreground": "var(elderberry)"
         },
         {
             "name": "User-defined constant",
             "scope": "variable.other.constant, entity.name.constant",
-            "foreground": "var(chokeberry)"
+            "foreground": "var(elderberry)"
         },
         {
             "name": "Library constant",
             "scope": "support.constant",
-            "foreground": "var(chokeberry)"
+            "foreground": "var(elderberry)"
         },
         {
             "name": "Enum member",
             "scope": "entity.name.enum-member, meta.enum entity.name.constant",
-            "foreground": "var(chokeberry)"
+            "foreground": "var(elderberry)"
         },
         {
             "name": "Annotation",
             "scope": "meta.annotation, variable.annotation, entity.name.decorator",
-            "foreground": "var(chokeberry)"
+            "foreground": "var(elderberry)"
         },
         {
             "name": "Annotation punctuation",
             "scope": "punctuation.definition.annotation",
-            "foreground": "var(chokeberry)"
+            "foreground": "var(elderberry)"
         },
         {
             "name": "Keyword",
@@ -349,7 +349,7 @@
         {
             "name": "CSS variable use",
             "scope": "variable.other.custom-property",
-            "foreground": "var(chokeberry)"
+            "foreground": "var(elderberry)"
         },
         {
             "name": "Sass/SCSS variable",
@@ -394,7 +394,7 @@
         {
             "name": "Markup link description",
             "scope": "meta.link.inline.description, meta.image.inline.description",
-            "foreground": "var(chokeberry)"
+            "foreground": "var(elderberry)"
         },
         {
             "name": "Markup raw",
@@ -461,5 +461,5 @@
             "foreground": "var(clay)"
         }
     ],
-    "popup_css": "html {\n    background-color: #1C2620;\n    color: #DFE5DC;\n}\na {\n    color: #44BB9D;\n}\ncode, .code {\n    background-color: #26322B;\n    color: #DFE5DC;\n}\n.error {\n    color: #CD796A;\n}\n.warning {\n    color: #D3B163;\n}\n.success {\n    color: #81C165;\n}\n"
+    "popup_css": "html {\n    background-color: #0C282F;\n    color: #CFDCDF;\n}\na {\n    color: #00C096;\n}\ncode, .code {\n    background-color: #18343A;\n    color: #CFDCDF;\n}\n.error {\n    color: #EE917E;\n}\n.warning {\n    color: #D3A14E;\n}\n.success {\n    color: #57C021;\n}\n"
 }

@@ -73,10 +73,10 @@ The measured result, each color against the rail it sits on:
 
 | Season | Rail | Selected | Presence | Notifications |
 | --- | --- | --- | --- | --- |
-| Spring | `#2A4620` | 4.43:1 | 4.89:1 | 3.28:1 |
-| Summer | `#5C2E0A` | 4.71:1 | 5.18:1 | 3.48:1 |
-| Fall | `#14110E` | 7.81:1 | 8.59:1 | 5.77:1 |
-| Winter | `#0E1411` | 7.85:1 | 8.65:1 | 5.80:1 |
+| Spring | `#1A4708` | 4.61:1 | 4.6:1 | 4.61:1 |
+| Summer | `#643002` | 4.63:1 | 4.64:1 | 4.65:1 |
+| Fall | `#1E0E07` | 8.11:1 | 8.13:1 | 8.15:1 |
+| Winter | `#001419` | 8.06:1 | 8.05:1 | 8.07:1 |
 
 Undeepened, a hero rail put Spring's presence dot at 1.00:1 — the identical green
 behind it — and its badge at 1.22:1.

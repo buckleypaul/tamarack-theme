@@ -24,6 +24,7 @@ jobs:
           python3 assets/build.py
           python3 sublime-text/build.py
           python3 ghostty/build.py
+          python3 rex/build.py
 
       - name: Check for drift
         run: |
@@ -32,7 +33,8 @@ jobs:
             echo "::error::Generated files are out of date."
             echo "Edit the season definitions in gen.py, then run:"
             echo "  python3 gen.py && python3 assets/build.py \\"
-            echo "    && python3 sublime-text/build.py && python3 ghostty/build.py"
+            echo "    && python3 sublime-text/build.py && python3 ghostty/build.py \\"
+            echo "    && python3 rex/build.py"
             echo "Do not edit generated files by hand."
             exit 1
           fi

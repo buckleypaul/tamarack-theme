@@ -208,7 +208,7 @@ def sheet(flavor):
 # ---------- syntax mock ----------
 # (token, text) spans, hand-assigned against the Roles → Syntax table.
 KW, TYPE, FN, STR, NUM = 'clay', 'juniper', 'ember', 'fern', 'amber'
-OP, PROP, CONST, TAG = 'creek', 'slate', 'chokeberry', 'moss'
+OP, PROP, CONST, TAG = 'creek', 'slate', 'elderberry', 'moss'
 COM, PUN, ID = 'overlay1', 'subtext0', 'text'
 
 SAMPLE = [

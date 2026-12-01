@@ -7,7 +7,7 @@ gold-orange every autumn before dropping its needles. A green tree that becomes 
 hero color and then goes bare, which is a palette that changes with the season in
 one word.
 
-No purple, no pink, no electric blue. Nine accents named for things that actually
+No pink, no electric blue. Nine bright accents named for things that actually
 have these colors, over a twelve-step role-named neutral ramp, in two light seasons
 and two dark ones.
 
@@ -17,10 +17,10 @@ and two dark ones.
 
 | Season | Mode | Base | Text | Leads with | Character |
 | --- | --- | --- | --- | --- | --- |
-| **Spring** 🌱 | light | `#F5F9F2` | `#252C20` | `fern` | Green-tinted white, 95° |
-| **Summer** 🌻 | light | `#FAF7F1` | `#2E271E` | `ember` | Warm white, 40° |
-| **Fall** 🍂 | dark | `#1B1612` | `#E6E0DB` | `ember` | Warm brown-black, 28° |
-| **Winter** 🌲 | dark | `#131A16` | `#DFE5DC` | `juniper` | Forest black, 146° |
+| **Spring** 🌱 | light | `#EAFAEC` | `#243527` | `fern` | Mint white, 150° |
+| **Summer** 🌻 | light | `#FCF7EC` | `#343025` | `ember` | Sunbleached white, 88° |
+| **Fall** 🍂 | dark | `#26150D` | `#E4DAD5` | `ember` | Warm bark, 45° |
+| **Winter** 🌲 | dark | `#001B21` | `#CFDCDF` | `juniper` | Blue-spruce night, 215° |
 
 Spring and Summer are the light pair, Fall and Winter the dark one. Within a pair
 the split is temperature: Spring and Winter lead green, Summer and Fall lead orange.
@@ -28,53 +28,52 @@ So the two axes are mode and warmth, and every combination exists.
 
 ## What a season is allowed to change
 
-A season turns exactly one dial on the accents: **saturation**. Two things are held
+A season turns exactly one dial on the accents: **chroma**. Two things are held
 fixed, and holding them is what keeps four palettes from becoming four unrelated
 themes.
 
-- **Hue is locked.** A given token sits at one hue angle in all four seasons —
-  `juniper` is 165° in every one of them. The angles are listed in the
-  accent table below and nothing in the derivation is allowed to move them; the
-  only spread you can measure back off the hex is under a degree of 8-bit rounding.
-- **Contrast is locked.** After saturation moves, lightness is solved back until the
-  color lands on its reference ratio against its own season's `base`. A token hits
-  the same measured contrast in every season of its mode, so no season is the one
-  where the strings got hard to read.
+- **Hue is locked.** A given token sits at one OKLCH hue angle in all four seasons:
+  `juniper` is 170° in every one of them. The angles are listed in the
+  accent table below, and nothing in the derivation is allowed to move them.
+- **Contrast is locked.** After chroma moves, lightness is solved until the color
+  just reaches its mode's target against its own season's `base`: 4.5:1 in the light
+  seasons and 7.6:1 in the dark ones. Every accent hits the same contrast, so no
+  season is the one where the strings got hard to read.
 
-Accents in a season's family are pushed to 1.15× saturation and everything else is
-pulled to 0.85×, capped at 0.9. That is the whole mechanism. Winter reads green
+Accents in a season's family are pushed to 1.35× their reference chroma and everything
+else is pulled to 0.75×. That is the whole mechanism. Winter reads green
 because its greens are vivid and its warms are muted, not because anything was
 recolored or reassigned.
 
 | Season | Pushed forward | Pulled back |
 | --- | --- | --- |
-| Spring | `fern`, `moss`, `juniper` | `ember`, `amber`, `creek`, `slate`, `clay`, `chokeberry` |
-| Summer | `ember`, `amber`, `moss` | `fern`, `juniper`, `creek`, `slate`, `clay`, `chokeberry` |
-| Fall | `ember`, `amber`, `clay` | `moss`, `fern`, `juniper`, `creek`, `slate`, `chokeberry` |
-| Winter | `juniper`, `fern`, `moss`, `creek` | `ember`, `amber`, `slate`, `clay`, `chokeberry` |
+| Spring | `fern`, `moss`, `juniper` | `ember`, `amber`, `creek`, `slate`, `clay`, `elderberry` |
+| Summer | `ember`, `amber`, `moss` | `fern`, `juniper`, `creek`, `slate`, `clay`, `elderberry` |
+| Fall | `ember`, `amber`, `clay` | `moss`, `fern`, `juniper`, `creek`, `slate`, `elderberry` |
+| Winter | `juniper`, `fern`, `moss`, `creek` | `ember`, `amber`, `slate`, `clay`, `elderberry` |
 
-The neutrals move too, but by hue rather than by saturation: Fall rotates the dark
-ramp from forest green onto a warm brown, Spring rotates the light ramp from warm
-white onto a green-tinted one. Winter and Summer keep their reference ramps unchanged.
-Every lightness step is preserved in the rotation, so the ramps stay interchangeable.
+Each season also tints its own neutral ramp with an OKLCH hue and chroma: mint for
+Spring, a sunbleached white for Summer, warm bark for Fall and a blue-spruce night for
+Winter. The lightness steps are shared within a mode, so the ramps stay
+interchangeable.
 
 ## Accents
 
-Δ is the reference contrast against `base`. Both seasons of a mode are solved back to
-it, so they match to within hex rounding — the per-season measured values are in
-`palette.json` as `contrastOnBase`.
+Hue is the OKLCH angle and C is the reference chroma. Every accent is solved to
+4.5:1 on the light seasons' `base` and 7.6:1 on the dark ones'. The measured
+values are in `palette.json` as `contrastOnBase`.
 
-| Token | Hue | Spring | Summer | Δ light | Fall | Winter | Δ dark |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `ember` | 27° | `#9E5920` | `#A95109` | 5.08:1 | `#F48D38` | `#DF9960` | 7.47:1 |
-| `amber` | 42° | `#8C6B1F` | `#91690A` | 4.63:1 | `#E2AB2D` | `#D3B163` | 8.62:1 |
-| `moss` | 65° | `#6E761D` | `#6E751C` | 4.64:1 | `#AFB573` | `#AFB853` | 8.25:1 |
-| `fern` | 102° | `#4A7D33` | `#527B41` | 4.6:1 | `#90BB7D` | `#81C165` | 8.23:1 |
-| `juniper` | 165° | `#168267` | `#28806A` | 4.47:1 | `#68B5A2` | `#44BB9D` | 7.45:1 |
-| `creek` | 188° | `#337B86` | `#337A84` | 4.59:1 | `#73AEB7` | `#5EB2BF` | 7.28:1 |
-| `slate` | 207° | `#4F6E87` | `#4F6E87` | 5.04:1 | `#89A5BC` | `#8BA6BD` | 6.98:1 |
-| `clay` | 9° | `#A14839` | `#A04839` | 5.63:1 | `#DE6D59` | `#CD796A` | 5.51:1 |
-| `chokeberry` | 318° | `#964A7F` | `#95497F` | 5.52:1 | `#B389A7` | `#B48AA8` | 6.04:1 |
+| Token | Hue | C | Spring | Summer | Fall | Winter |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ember` | 55° | 0.155 | `#AE5B0E` | `#B25A00` | `#FF8D2B` | `#E49861` |
+| `amber` | 78° | 0.155 | `#976800` | `#986900` | `#E19E00` | `#D3A14E` |
+| `moss` | 112° | 0.155 | `#727600` | `#737600` | `#ABB155` | `#ABB100` |
+| `fern` | 138° | 0.155 | `#338100` | `#43802B` | `#82B96F` | `#57C021` |
+| `juniper` | 170° | 0.155 | `#008064` | `#008164` | `#4ABE9B` | `#00C096` |
+| `creek` | 205° | 0.155 | `#007D88` | `#007E89` | `#2ABCCA` | `#00BBCA` |
+| `slate` | 240° | 0.1 | `#3C769D` | `#3D779E` | `#7EB1D5` | `#7DB0D4` |
+| `clay` | 32° | 0.155 | `#B65341` | `#B75441` | `#FF8A73` | `#EE917E` |
+| `elderberry` | 295° | 0.13 | `#7965AF` | `#7A66B0` | `#B1A1E4` | `#B0A0E3` |
 
 ## Neutrals
 
@@ -84,18 +83,18 @@ in another. The accents carry the identity; the neutrals carry the structure.
 
 | Token | Spring | Summer | Fall | Winter |
 | --- | --- | --- | --- | --- |
-| `text` | `#252C20` | `#2E271E` | `#E6E0DB` | `#DFE5DC` |
-| `subtext1` | `#485241` | `#554C3E` | `#C5BEB7` | `#B8C4BB` |
-| `subtext0` | `#5F6A58` | `#6E6454` | `#A79E97` | `#98A69D` |
-| `overlay2` | `#76836D` | `#877C69` | `#898079` | `#7A8880` |
-| `overlay1` | `#8E9B84` | `#A0947F` | `#6F665E` | `#5F6E64` |
-| `overlay0` | `#A4B39A` | `#B8AC95` | `#574E46` | `#47564C` |
-| `surface2` | `#BDCAB3` | `#CFC4AE` | `#403730` | `#313F37` |
-| `surface1` | `#D1DCCA` | `#E0D7C6` | `#332C25` | `#26322B` |
-| `surface0` | `#E3EADE` | `#EDE7DB` | `#27211B` | `#1C2620` |
-| `base` | `#F5F9F2` | `#FAF7F1` | `#1B1612` | `#131A16` |
-| `mantle` | `#ECF1E8` | `#F3EFE6` | `#14110E` | `#0E1411` |
-| `crust` | `#E1E8DC` | `#EBE5D9` | `#0F0C0A` | `#0A0F0C` |
+| `text` | `#243527` | `#343025` | `#E4DAD5` | `#CFDCDF` |
+| `subtext1` | `#3B4D3E` | `#4C473C` | `#CAC0BC` | `#B5C2C5` |
+| `subtext0` | `#516354` | `#625D51` | `#B4AAA6` | `#A0ACAF` |
+| `overlay2` | `#6D8070` | `#7F7A6D` | `#877872` | `#6A7D82` |
+| `overlay1` | `#7F9282` | `#918C7F` | `#72645E` | `#56686D` |
+| `overlay0` | `#91A594` | `#A39E91` | `#5E514B` | `#435559` |
+| `surface2` | `#AFC4B3` | `#C3BDB0` | `#4C382F` | `#233F46` |
+| `surface1` | `#BED3C1` | `#D1CCBE` | `#402D24` | `#18343A` |
+| `surface0` | `#CBE0CE` | `#DED9CB` | `#342119` | `#0C282F` |
+| `base` | `#EAFAEC` | `#FCF7EC` | `#26150D` | `#001B21` |
+| `mantle` | `#DDEDDF` | `#EFEADF` | `#1E0E07` | `#001419` |
+| `crust` | `#D1E1D4` | `#E3DFD4` | `#170703` | `#000D11` |
 
 ## Roles
 
@@ -117,7 +116,7 @@ season shows up in the colors themselves, not in which token does which job.
 | `creek` | Operators, builtins, escape sequences |
 | `slate` | Properties, parameters, fields, JSON keys |
 | `clay` | Keywords, storage |
-| `chokeberry` | Constants, enum members, decorators, annotations |
+| `elderberry` | Constants, enum members, decorators, annotations |
 | `overlay1` | Comments, doc blocks |
 | `subtext0` | Punctuation, delimiters |
 | `text` | Identifiers, everything unclaimed |
@@ -132,7 +131,7 @@ season shows up in the colors themselves, not in which token does which job.
 | `clay` | Errors, deleted lines, destructive actions |
 | `creek` | Selection fill, search highlight, info state |
 | `slate` | Secondary links, metadata, breadcrumbs |
-| `chokeberry` | Constants and enum members in UI chrome |
+| `elderberry` | Constants and enum members in UI chrome |
 | `base` | Editor and page background |
 | `mantle` | Sidebar, gutter, status bar |
 | `crust` | Window chrome, deepest recess |
@@ -177,27 +176,28 @@ The same file in all four seasons, colored strictly by the role table above.
 
 ## ANSI 16
 
-All sixteen slots map to real palette tokens. `chokeberry` exists because ANSI
-demands a magenta and the original eight accents had no honest answer for it.
+All sixteen slots map to real palette tokens. `elderberry` exists because ANSI
+demands a magenta, and the original eight accents had no honest answer for it. It
+is a blue-violet rather than a pink.
 
 | Slot | Code | Spring | Summer | Fall | Winter | From |
 | --- | --- | --- | --- | --- | --- | --- |
-| black | 0 | `#485241` | `#554C3E` | `#332C25` | `#26322B` | subtext1 (light) / surface1 (dark) |
-| red | 1 | `#A14839` | `#A04839` | `#DE6D59` | `#CD796A` | clay |
-| green | 2 | `#4A7D33` | `#527B41` | `#90BB7D` | `#81C165` | fern |
-| yellow | 3 | `#8C6B1F` | `#91690A` | `#E2AB2D` | `#D3B163` | amber |
-| blue | 4 | `#4F6E87` | `#4F6E87` | `#89A5BC` | `#8BA6BD` | slate |
-| magenta | 5 | `#964A7F` | `#95497F` | `#B389A7` | `#B48AA8` | chokeberry |
-| cyan | 6 | `#337B86` | `#337A84` | `#73AEB7` | `#5EB2BF` | creek |
-| white | 7 | `#8E9B84` | `#A0947F` | `#C5BEB7` | `#B8C4BB` | overlay1 (light) / subtext1 (dark) |
-| bright black | 8 | `#5F6A58` | `#6E6454` | `#403730` | `#313F37` | — |
-| bright red | 9 | `#BA5342` | `#B85342` | `#E38575` | `#D58F83` | — |
-| bright green | 10 | `#58953D` | `#60914C` | `#A3C693` | `#94CB7D` | — |
-| bright yellow | 11 | `#A78025` | `#B07F0C` | `#E6B74A` | `#DABE7D` | — |
-| bright blue | 12 | `#5B7F9C` | `#5B7F9C` | `#9EB5C8` | `#A0B6C9` | — |
-| bright magenta | 13 | `#AB5692` | `#AB5492` | `#C09DB6` | `#C19EB7` | — |
-| bright cyan | 14 | `#3C919E` | `#3C909C` | `#89BBC2` | `#76BDC8` | — |
-| bright white | 15 | `#76836D` | `#877C69` | `#E6E0DB` | `#DFE5DC` | — |
+| black | 0 | `#3B4D3E` | `#4C473C` | `#402D24` | `#18343A` | subtext1 (light) / surface1 (dark) |
+| red | 1 | `#B65341` | `#B75441` | `#FF8A73` | `#EE917E` | clay |
+| green | 2 | `#338100` | `#43802B` | `#82B96F` | `#57C021` | fern |
+| yellow | 3 | `#976800` | `#986900` | `#E19E00` | `#D3A14E` | amber |
+| blue | 4 | `#3C769D` | `#3D779E` | `#7EB1D5` | `#7DB0D4` | slate |
+| magenta | 5 | `#7965AF` | `#7A66B0` | `#B1A1E4` | `#B0A0E3` | elderberry |
+| cyan | 6 | `#007D88` | `#007E89` | `#2ABCCA` | `#00BBCA` | creek |
+| white | 7 | `#7F9282` | `#918C7F` | `#CAC0BC` | `#B5C2C5` | overlay1 (light) / subtext1 (dark) |
+| bright black | 8 | `#516354` | `#625D51` | `#4C382F` | `#233F46` | — |
+| bright red | 9 | `#C36656` | `#C36856` | `#FFA694` | `#F2AA9B` | — |
+| bright green | 10 | `#40A200` | `#509933` | `#95C485` | `#65DA28` | — |
+| bright yellow | 11 | `#B87F00` | `#B98000` | `#FFB403` | `#DAAF69` | — |
+| bright blue | 12 | `#4588B5` | `#4689B6` | `#97C0DD` | `#96BFDC` | — |
+| bright magenta | 13 | `#8C7BBA` | `#8D7CBB` | `#C6BBEB` | `#C5BAEB` | — |
+| bright cyan | 14 | `#009BA9` | `#009CAA` | `#3ECAD7` | `#00DAEB` | — |
+| bright white | 15 | `#6D8070` | `#7F7A6D` | `#E4DAD5` | `#CFDCDF` | — |
 
 Bright is the normal color lifted in lightness, except at the neutral ends, where
 black and white step to the adjacent rung of the ramp so they stay on the same
@@ -267,10 +267,10 @@ variants and their codes.
     "family": ["juniper", "fern", "moss", "creek"],
     "colors": {
       "juniper": {
-        "hex": "#44BB9D",
-        "rgb": { "r": 68, "g": 187, "b": 157 },
+        "hex": "#00C096",
+        "rgb": { "r": 0, "g": 192, "b": 150 },
         "accent": true,
-        "contrastOnBase": 7.45
+        "contrastOnBase": 7.62
       }
     }
   }
@@ -288,6 +288,7 @@ python3 assets/build.py
 python3 sublime-text/build.py
 python3 ghostty/build.py
 python3 slack/build.py
+python3 rex/build.py
 ```
 
 `gen.py` runs first because the previews and every port build read the
@@ -297,22 +298,22 @@ No dependencies beyond the Python standard library.
 
 ## Notes on the design
 
-- **Only two flavors were ever chosen by eye.** One dark reference and one light
-  reference, twenty-one colors each. All four seasons are derived from those two, so
-  a retune is a change to one saturation multiplier rather than to thirty-six hex
-  values, and the hue lock cannot quietly break.
+- **No hex is chosen by eye.** Each accent is a hue and a chroma, and each season
+  is a ramp hue, a ramp chroma and a family. Every hex value is derived from those,
+  so a retune changes one number rather than thirty-six colors, and the hue lock
+  cannot quietly break.
 - **Contrast is measured, not assumed.** Every accent carries its ratio against its
-  own season's `base`. The light seasons span roughly 4.5–5.6:1 and the dark ones
-  5.5–8.6:1 — light is inherently flatter, which is a property of dark accents on a
-  light ground rather than an oversight.
-- **Saturation, not reassignment, carries the season.** It would have been easier to
+  own season's `base`, and lands on 4.5:1 in light and 7.6:1 in dark. Light is
+  lower because dark ink on a light ground reads flatter than the same hue glowing
+  on a dark one, so it needs less margin to read as clearly.
+- **Chroma, not reassignment, carries the season.** It would have been easier to
   make Winter green by pointing the string color at `juniper`. That breaks muscle
   memory across seasons for no gain, so the role tables are identical everywhere and
   the palette itself does the work.
-- **JSON keys map to `slate`, not `moss`.** `moss` and `fern` sit 37° apart, which is
+- **JSON keys map to `slate`, not `moss`.** `moss` and `fern` sit 26° apart, which is
   fine in prose and not fine in JSON, where keys and string values alternate on every
   line. Fixed by role assignment rather than by moving hues.
-- **`amber` does numbers and warnings only.** Constants moved to `chokeberry` when it
+- **`amber` does numbers and warnings only.** Constants moved to `elderberry` when it
   joined, so no token carries three unrelated meanings.
 
 ## License

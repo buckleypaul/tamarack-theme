@@ -1,85 +1,85 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="968" height="664" viewBox="0 0 968 664" role="img" aria-label="Tamarack Summer palette swatches">
   <title>Tamarack Summer palette swatches</title>
-  <rect width="968" height="664" fill="#FAF7F1"/>
-  <text x="36" y="62" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="26" fill="#2E271E" font-weight="600">Tamarack Summer</text>
-  <text x="36" y="86" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" fill="#6E6454">light season · base #faf7f1 · contrast measured on base</text>
-  <text x="36" y="124" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11" fill="#6E6454" font-weight="600" fill-opacity="0.85">ACCENTS</text>
-  <text x="932" y="124" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11" fill="#6E6454" text-anchor="end" fill-opacity="0.85">hero ember · family ember, amber, moss pushed forward · others pulled back</text>
-  <rect x="31" y="133" width="298" height="94" rx="13" fill="none" stroke="#2E271E" stroke-width="2"/>
-  <rect x="36" y="138" width="288" height="84" rx="8" fill="#A95109" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="50" y="168" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FAF7F1" font-weight="600">ember</text>
-  <text x="50" y="190" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" fill-opacity="0.75">#a95109</text>
-  <text x="310" y="168" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" fill="#FAF7F1" letter-spacing="1.4" font-weight="700" text-anchor="end">HERO</text>
-  <text x="310" y="190" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" text-anchor="end" fill-opacity="0.75">5.08:1</text>
-  <rect x="340" y="138" width="288" height="84" rx="8" fill="#91690A" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="354" y="168" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FAF7F1" font-weight="600">amber</text>
-  <text x="354" y="190" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" fill-opacity="0.75">#91690a</text>
-  <text x="614" y="168" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" fill="#FAF7F1" letter-spacing="1.4" font-weight="600" text-anchor="end" fill-opacity="0.7">FAMILY</text>
-  <text x="614" y="190" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" text-anchor="end" fill-opacity="0.75">4.64:1</text>
-  <rect x="644" y="138" width="288" height="84" rx="8" fill="#6E751C" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="658" y="168" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FAF7F1" font-weight="600">moss</text>
-  <text x="658" y="190" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" fill-opacity="0.75">#6e751c</text>
-  <text x="918" y="168" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" fill="#FAF7F1" letter-spacing="1.4" font-weight="600" text-anchor="end" fill-opacity="0.7">FAMILY</text>
-  <text x="918" y="190" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" text-anchor="end" fill-opacity="0.75">4.65:1</text>
-  <rect x="36" y="247" width="288" height="66" rx="8" fill="#527B41" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="50" y="277" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FAF7F1" font-weight="600">fern</text>
-  <text x="50" y="299" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" fill-opacity="0.75">#527b41</text>
-  <text x="310" y="299" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" text-anchor="end" fill-opacity="0.75">4.6:1</text>
-  <rect x="340" y="247" width="288" height="66" rx="8" fill="#28806A" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="354" y="277" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FAF7F1" font-weight="600">juniper</text>
-  <text x="354" y="299" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" fill-opacity="0.75">#28806a</text>
-  <text x="614" y="299" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" text-anchor="end" fill-opacity="0.75">4.48:1</text>
-  <rect x="644" y="247" width="288" height="66" rx="8" fill="#337A84" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="658" y="277" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FAF7F1" font-weight="600">creek</text>
-  <text x="658" y="299" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" fill-opacity="0.75">#337a84</text>
-  <text x="918" y="299" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" text-anchor="end" fill-opacity="0.75">4.61:1</text>
-  <rect x="36" y="347" width="288" height="66" rx="8" fill="#4F6E87" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="50" y="377" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FAF7F1" font-weight="600">slate</text>
-  <text x="50" y="399" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" fill-opacity="0.75">#4f6e87</text>
-  <text x="310" y="399" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" text-anchor="end" fill-opacity="0.75">5.02:1</text>
-  <rect x="340" y="347" width="288" height="66" rx="8" fill="#A04839" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="354" y="377" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FAF7F1" font-weight="600">clay</text>
-  <text x="354" y="399" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" fill-opacity="0.75">#a04839</text>
-  <text x="614" y="399" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" text-anchor="end" fill-opacity="0.75">5.64:1</text>
-  <rect x="644" y="347" width="288" height="66" rx="8" fill="#95497F" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="658" y="377" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FAF7F1" font-weight="600">chokeberry</text>
-  <text x="658" y="399" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" fill-opacity="0.75">#95497f</text>
-  <text x="918" y="399" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" text-anchor="end" fill-opacity="0.75">5.55:1</text>
-  <text x="36" y="460" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11" fill="#6E6454" font-weight="600" fill-opacity="0.85">NEUTRALS</text>
-  <rect x="36" y="474" width="141" height="72" rx="8" fill="#2E271E" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="50" y="502" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FAF7F1" font-weight="600">text</text>
-  <text x="50" y="522" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" fill-opacity="0.75">#2e271e</text>
-  <rect x="187" y="474" width="141" height="72" rx="8" fill="#554C3E" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="201" y="502" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FAF7F1" font-weight="600">subtext1</text>
-  <text x="201" y="522" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" fill-opacity="0.75">#554c3e</text>
-  <rect x="338" y="474" width="141" height="72" rx="8" fill="#6E6454" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="352" y="502" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FAF7F1" font-weight="600">subtext0</text>
-  <text x="352" y="522" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" fill-opacity="0.75">#6e6454</text>
-  <rect x="489" y="474" width="141" height="72" rx="8" fill="#877C69" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="503" y="502" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FAF7F1" font-weight="600">overlay2</text>
-  <text x="503" y="522" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FAF7F1" fill-opacity="0.75">#877c69</text>
-  <rect x="640" y="474" width="141" height="72" rx="8" fill="#A0947F" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="654" y="502" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#2E271E" font-weight="600">overlay1</text>
-  <text x="654" y="522" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#2E271E" fill-opacity="0.75">#a0947f</text>
-  <rect x="791" y="474" width="141" height="72" rx="8" fill="#B8AC95" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="805" y="502" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#2E271E" font-weight="600">overlay0</text>
-  <text x="805" y="522" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#2E271E" fill-opacity="0.75">#b8ac95</text>
-  <rect x="36" y="556" width="141" height="72" rx="8" fill="#CFC4AE" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="50" y="584" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#2E271E" font-weight="600">surface2</text>
-  <text x="50" y="604" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#2E271E" fill-opacity="0.75">#cfc4ae</text>
-  <rect x="187" y="556" width="141" height="72" rx="8" fill="#E0D7C6" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="201" y="584" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#2E271E" font-weight="600">surface1</text>
-  <text x="201" y="604" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#2E271E" fill-opacity="0.75">#e0d7c6</text>
-  <rect x="338" y="556" width="141" height="72" rx="8" fill="#EDE7DB" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="352" y="584" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#2E271E" font-weight="600">surface0</text>
-  <text x="352" y="604" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#2E271E" fill-opacity="0.75">#ede7db</text>
-  <rect x="489" y="556" width="141" height="72" rx="8" fill="#FAF7F1" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="503" y="584" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#2E271E" font-weight="600">base</text>
-  <text x="503" y="604" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#2E271E" fill-opacity="0.75">#faf7f1</text>
-  <rect x="640" y="556" width="141" height="72" rx="8" fill="#F3EFE6" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="654" y="584" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#2E271E" font-weight="600">mantle</text>
-  <text x="654" y="604" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#2E271E" fill-opacity="0.75">#f3efe6</text>
-  <rect x="791" y="556" width="141" height="72" rx="8" fill="#EBE5D9" stroke="#B8AC95" stroke-opacity="0.35"/>
-  <text x="805" y="584" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#2E271E" font-weight="600">crust</text>
-  <text x="805" y="604" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#2E271E" fill-opacity="0.75">#ebe5d9</text>
+  <rect width="968" height="664" fill="#FCF7EC"/>
+  <text x="36" y="62" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="26" fill="#343025" font-weight="600">Tamarack Summer</text>
+  <text x="36" y="86" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" fill="#625D51">light season · base #fcf7ec · contrast measured on base</text>
+  <text x="36" y="124" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11" fill="#625D51" font-weight="600" fill-opacity="0.85">ACCENTS</text>
+  <text x="932" y="124" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11" fill="#625D51" text-anchor="end" fill-opacity="0.85">hero ember · family ember, amber, moss pushed forward · others pulled back</text>
+  <rect x="31" y="133" width="298" height="94" rx="13" fill="none" stroke="#343025" stroke-width="2"/>
+  <rect x="36" y="138" width="288" height="84" rx="8" fill="#B25A00" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="50" y="168" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FCF7EC" font-weight="600">ember</text>
+  <text x="50" y="190" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" fill-opacity="0.75">#b25a00</text>
+  <text x="310" y="168" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" fill="#FCF7EC" letter-spacing="1.4" font-weight="700" text-anchor="end">HERO</text>
+  <text x="310" y="190" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" text-anchor="end" fill-opacity="0.75">4.51:1</text>
+  <rect x="340" y="138" width="288" height="84" rx="8" fill="#986900" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="354" y="168" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FCF7EC" font-weight="600">amber</text>
+  <text x="354" y="190" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" fill-opacity="0.75">#986900</text>
+  <text x="614" y="168" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" fill="#FCF7EC" letter-spacing="1.4" font-weight="600" text-anchor="end" fill-opacity="0.7">FAMILY</text>
+  <text x="614" y="190" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" text-anchor="end" fill-opacity="0.75">4.51:1</text>
+  <rect x="644" y="138" width="288" height="84" rx="8" fill="#737600" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="658" y="168" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FCF7EC" font-weight="600">moss</text>
+  <text x="658" y="190" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" fill-opacity="0.75">#737600</text>
+  <text x="918" y="168" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" fill="#FCF7EC" letter-spacing="1.4" font-weight="600" text-anchor="end" fill-opacity="0.7">FAMILY</text>
+  <text x="918" y="190" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" text-anchor="end" fill-opacity="0.75">4.55:1</text>
+  <rect x="36" y="247" width="288" height="66" rx="8" fill="#43802B" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="50" y="277" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FCF7EC" font-weight="600">fern</text>
+  <text x="50" y="299" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" fill-opacity="0.75">#43802b</text>
+  <text x="310" y="299" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" text-anchor="end" fill-opacity="0.75">4.51:1</text>
+  <rect x="340" y="247" width="288" height="66" rx="8" fill="#008164" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="354" y="277" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FCF7EC" font-weight="600">juniper</text>
+  <text x="354" y="299" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" fill-opacity="0.75">#008164</text>
+  <text x="614" y="299" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" text-anchor="end" fill-opacity="0.75">4.55:1</text>
+  <rect x="644" y="247" width="288" height="66" rx="8" fill="#007E89" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="658" y="277" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FCF7EC" font-weight="600">creek</text>
+  <text x="658" y="299" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" fill-opacity="0.75">#007e89</text>
+  <text x="918" y="299" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" text-anchor="end" fill-opacity="0.75">4.52:1</text>
+  <rect x="36" y="347" width="288" height="66" rx="8" fill="#3D779E" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="50" y="377" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FCF7EC" font-weight="600">slate</text>
+  <text x="50" y="399" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" fill-opacity="0.75">#3d779e</text>
+  <text x="310" y="399" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" text-anchor="end" fill-opacity="0.75">4.54:1</text>
+  <rect x="340" y="347" width="288" height="66" rx="8" fill="#B75441" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="354" y="377" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FCF7EC" font-weight="600">clay</text>
+  <text x="354" y="399" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" fill-opacity="0.75">#b75441</text>
+  <text x="614" y="399" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" text-anchor="end" fill-opacity="0.75">4.51:1</text>
+  <rect x="644" y="347" width="288" height="66" rx="8" fill="#7A66B0" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="658" y="377" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FCF7EC" font-weight="600">elderberry</text>
+  <text x="658" y="399" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" fill-opacity="0.75">#7a66b0</text>
+  <text x="918" y="399" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" text-anchor="end" fill-opacity="0.75">4.51:1</text>
+  <text x="36" y="460" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11" fill="#625D51" font-weight="600" fill-opacity="0.85">NEUTRALS</text>
+  <rect x="36" y="474" width="141" height="72" rx="8" fill="#343025" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="50" y="502" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FCF7EC" font-weight="600">text</text>
+  <text x="50" y="522" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" fill-opacity="0.75">#343025</text>
+  <rect x="187" y="474" width="141" height="72" rx="8" fill="#4C473C" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="201" y="502" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FCF7EC" font-weight="600">subtext1</text>
+  <text x="201" y="522" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" fill-opacity="0.75">#4c473c</text>
+  <rect x="338" y="474" width="141" height="72" rx="8" fill="#625D51" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="352" y="502" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FCF7EC" font-weight="600">subtext0</text>
+  <text x="352" y="522" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" fill-opacity="0.75">#625d51</text>
+  <rect x="489" y="474" width="141" height="72" rx="8" fill="#7F7A6D" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="503" y="502" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#FCF7EC" font-weight="600">overlay2</text>
+  <text x="503" y="522" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#FCF7EC" fill-opacity="0.75">#7f7a6d</text>
+  <rect x="640" y="474" width="141" height="72" rx="8" fill="#918C7F" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="654" y="502" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#343025" font-weight="600">overlay1</text>
+  <text x="654" y="522" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#343025" fill-opacity="0.75">#918c7f</text>
+  <rect x="791" y="474" width="141" height="72" rx="8" fill="#A39E91" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="805" y="502" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#343025" font-weight="600">overlay0</text>
+  <text x="805" y="522" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#343025" fill-opacity="0.75">#a39e91</text>
+  <rect x="36" y="556" width="141" height="72" rx="8" fill="#C3BDB0" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="50" y="584" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#343025" font-weight="600">surface2</text>
+  <text x="50" y="604" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#343025" fill-opacity="0.75">#c3bdb0</text>
+  <rect x="187" y="556" width="141" height="72" rx="8" fill="#D1CCBE" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="201" y="584" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#343025" font-weight="600">surface1</text>
+  <text x="201" y="604" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#343025" fill-opacity="0.75">#d1ccbe</text>
+  <rect x="338" y="556" width="141" height="72" rx="8" fill="#DED9CB" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="352" y="584" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#343025" font-weight="600">surface0</text>
+  <text x="352" y="604" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#343025" fill-opacity="0.75">#ded9cb</text>
+  <rect x="489" y="556" width="141" height="72" rx="8" fill="#FCF7EC" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="503" y="584" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#343025" font-weight="600">base</text>
+  <text x="503" y="604" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#343025" fill-opacity="0.75">#fcf7ec</text>
+  <rect x="640" y="556" width="141" height="72" rx="8" fill="#EFEADF" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="654" y="584" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#343025" font-weight="600">mantle</text>
+  <text x="654" y="604" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#343025" fill-opacity="0.75">#efeadf</text>
+  <rect x="791" y="556" width="141" height="72" rx="8" fill="#E3DFD4" stroke="#A39E91" stroke-opacity="0.35"/>
+  <text x="805" y="584" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" fill="#343025" font-weight="600">crust</text>
+  <text x="805" y="604" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#343025" fill-opacity="0.75">#e3dfd4</text>
 </svg>

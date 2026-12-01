@@ -3,7 +3,7 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 PALETTE = os.path.join(HERE, os.pardir, 'palette.json')
 
-ACCENTS  = ['ember','amber','moss','fern','juniper','creek','slate','clay','chokeberry']
+ACCENTS  = ['ember','amber','moss','fern','juniper','creek','slate','clay','elderberry']
 NEUTRALS = ['text','subtext1','subtext0','overlay2','overlay1','overlay0',
             'surface2','surface1','surface0','base','mantle','crust']
 
@@ -71,16 +71,16 @@ RULES = [
     ('Number', 'constant.numeric', 'amber', None, None),
     ('Numeric unit suffix', 'constant.numeric.suffix, keyword.other.unit', 'creek', None, None),
 
-    # constants — chokeberry
-    ('Built-in constant', 'constant.language', 'chokeberry', None, None),
-    ('Other constant', 'constant.other', 'chokeberry', None, None),
-    ('User-defined constant', 'variable.other.constant, entity.name.constant', 'chokeberry', None, None),
-    ('Library constant', 'support.constant', 'chokeberry', None, None),
-    ('Enum member', 'entity.name.enum-member, meta.enum entity.name.constant', 'chokeberry', None, None),
+    # constants — elderberry
+    ('Built-in constant', 'constant.language', 'elderberry', None, None),
+    ('Other constant', 'constant.other', 'elderberry', None, None),
+    ('User-defined constant', 'variable.other.constant, entity.name.constant', 'elderberry', None, None),
+    ('Library constant', 'support.constant', 'elderberry', None, None),
+    ('Enum member', 'entity.name.enum-member, meta.enum entity.name.constant', 'elderberry', None, None),
 
-    # decorators and annotations — chokeberry
-    ('Annotation', 'meta.annotation, variable.annotation, entity.name.decorator', 'chokeberry', None, None),
-    ('Annotation punctuation', 'punctuation.definition.annotation', 'chokeberry', None, None),
+    # decorators and annotations — elderberry
+    ('Annotation', 'meta.annotation, variable.annotation, entity.name.decorator', 'elderberry', None, None),
+    ('Annotation punctuation', 'punctuation.definition.annotation', 'elderberry', None, None),
 
     # keywords and storage — clay
     ('Keyword', 'keyword', 'clay', None, None),
@@ -135,7 +135,7 @@ RULES = [
      'slate', None, None),
     ('CSS property value', 'support.constant.property-value', 'text', None, None),
     ('CSS selector tag', 'entity.name.tag.css', 'moss', None, None),
-    ('CSS variable use', 'variable.other.custom-property', 'chokeberry', None, None),
+    ('CSS variable use', 'variable.other.custom-property', 'elderberry', None, None),
     ('Sass/SCSS variable', 'variable.other.sass, variable.other.scss', 'slate', None, None),
     ('SCSS mixin', 'entity.name.mixin.scss, variable.other.mixin.scss', 'ember', None, None),
 
@@ -146,7 +146,7 @@ RULES = [
     ('Markup italic', 'markup.italic', 'moss', None, 'italic'),
     ('Markup link', 'markup.underline.link', 'slate', None, 'underline'),
     ('Markup link description', 'meta.link.inline.description, meta.image.inline.description',
-     'chokeberry', None, None),
+     'elderberry', None, None),
     ('Markup raw', 'markup.raw', 'fern', None, None),
     ('Markup inline code', 'markup.raw.inline', 'fern', None, None),
     ('Markup code fence info string', 'meta.code-fence.definition, constant.other.language-name',

@@ -1,85 +1,83 @@
-import json, os, colorsys
+import json, os, colorsys, math
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 
-ACCENTS  = ['ember','amber','moss','fern','juniper','creek','slate','clay','chokeberry']
+ACCENTS  = ['ember','amber','moss','fern','juniper','creek','slate','clay','elderberry']
 NEUTRALS = ['text','subtext1','subtext0','overlay2','overlay1','overlay0',
             'surface2','surface1','surface0','base','mantle','crust']
 ANSI     = ['black','red','green','yellow','blue','magenta','cyan','white']
 
 # ---------------------------------------------------------------------------
-# Reference flavors
+# Accents
 #
-# One dark and one light, hand-tuned. Every season is derived from the one that
-# matches its mode, so these twelve neutrals and nine accents per mode are the
-# only colors in the project chosen by eye.
+# Every accent is two numbers in OKLCH: a hue angle and a reference chroma.
+# There is no hand-picked hex anywhere in the project. Lightness is never
+# chosen. It is solved per season so each accent lands on its mode's contrast
+# target against that season's own base.
 # ---------------------------------------------------------------------------
 
-REFERENCE = {
-  'dark': {
-    'ember':'#E9954D','amber':'#DCAE57','moss':'#AFB766','fern':'#8FBE71',
-    'juniper':'#5AB99B','creek':'#66B2BA','slate':'#88A6C2','clay':'#D67464','chokeberry':'#B988AA',
-    'text':'#DFE5DC','subtext1':'#B8C4BB','subtext0':'#98A69D',
-    'overlay2':'#7A8880','overlay1':'#5F6E64','overlay0':'#47564C',
-    'surface2':'#313F37','surface1':'#26322B','surface0':'#1C2620',
-    'base':'#131A16','mantle':'#0E1411','crust':'#0A0F0C',
-  },
-  'light': {
-    'ember':'#A35514','amber':'#8F6A14','moss':'#6E7524','fern':'#4E7C3A',
-    'juniper':'#1F8168','creek':'#2A7B87','slate':'#4A6E8C','clay':'#A8422F','chokeberry':'#9D4382',
-    'text':'#2E271E','subtext1':'#554C3E','subtext0':'#6E6454',
-    'overlay2':'#877C69','overlay1':'#A0947F','overlay0':'#B8AC95',
-    'surface2':'#CFC4AE','surface1':'#E0D7C6','surface0':'#EDE7DB',
-    'base':'#FAF7F1','mantle':'#F3EFE6','crust':'#EBE5D9',
-  },
+HUES = {
+    'clay': 32, 'ember': 55, 'amber': 78, 'moss': 112, 'fern': 138,
+    'juniper': 170, 'creek': 205, 'slate': 240, 'elderberry': 295,
 }
+CHROMA = {a: 0.155 for a in ACCENTS} | {'slate': 0.10, 'elderberry': 0.13}
+
+# A season pushes its family's chroma up and pulls everything else down.
+BOOST, DAMP = 1.35, 0.75
+# Light seasons carry a little more chroma, since dark ink on a light ground
+# reads flatter than the same color glowing on a dark one.
+LIGHT_CHROMA, CHROMA_CEILING = 1.15, 0.22
+# Every accent in a mode lands on the same contrast against its season's base.
+TARGET = {'dark': 7.6, 'light': 4.5}
 
 # ---------------------------------------------------------------------------
 # Seasons
 #
 # `hero`     the token that carries chrome: cursor, links, focus ring, primary.
 # `family`   accents the season pushes forward; everything else is pulled back.
-# `neutrals` hue and saturation scale for the derived ramp, or None to inherit
-#            the reference ramp unchanged.
-#
-# Saturation is the only dial a season turns on its accents. Hue is locked to
-# the reference angle and lightness is solved back to the reference contrast, so
-# a season can look completely different without moving a single color off its
-# hue or dropping any accent below the ratio it was designed to hit.
+# `neutrals` OKLCH hue and chroma of the season's ramp, and optionally the
+#            lightness of its base. Every other ramp step is shared by mode.
 # ---------------------------------------------------------------------------
-
-BOOST, DAMP, SAT_CEILING = 1.15, 0.85, 0.90
 
 SEASONS = {
   'spring': {
     'name':'Spring', 'emoji':'🌱', 'order':0, 'dark':False,
-    'character':'Green-tinted white, 95°',
+    'character':'Mint white, 150°',
     'hero':'fern', 'family':['fern','moss','juniper'],
-    'neutrals':{'hue':95, 'sat':0.72},
+    'neutrals':{'hue':150, 'chroma':0.030},
   },
   'summer': {
     'name':'Summer', 'emoji':'🌻', 'order':1, 'dark':False,
-    'character':'Warm white, 40°',
+    'character':'Sunbleached white, 88°',
     'hero':'ember', 'family':['ember','amber','moss'],
-    'neutrals':None,
+    'neutrals':{'hue':88, 'chroma':0.018, 'base':0.978},
   },
   'fall': {
     'name':'Fall', 'emoji':'🍂', 'order':2, 'dark':True,
-    'character':'Warm brown-black, 28°',
+    'character':'Warm bark, 45°',
     'hero':'ember', 'family':['ember','amber','clay'],
-    'neutrals':{'hue':28, 'sat':1.15},
+    'neutrals':{'hue':45, 'chroma':0.032, 'base':0.215},
   },
   'winter': {
     'name':'Winter', 'emoji':'🌲', 'order':3, 'dark':True,
-    'character':'Forest black, 146°',
+    'character':'Blue-spruce night, 215°',
     'hero':'juniper', 'family':['juniper','fern','moss','creek'],
-    'neutrals':None,
+    'neutrals':{'hue':215, 'chroma':0.036, 'base':0.205},
   },
 }
 
 # The light season the bare :root carries, and the dark one prefers-color-scheme
 # swaps to. Also the pair the previews and the port READMEs lead with.
 DEFAULT_LIGHT, DEFAULT_DARK = 'spring', 'winter'
+
+# Ramp steps, crust → text. Dark steps are offsets from the season's base
+# lightness. Light steps are absolute, with crust, mantle and base shifted
+# together when a season sets its own base.
+RAMP_ORDER = ['crust','mantle','base','surface0','surface1','surface2',
+              'overlay0','overlay1','overlay2','subtext0','subtext1','text']
+DARK_STEPS  = [-.06, -.03, 0, .055, .10, .145, .23, .30, .37, .53, .60, .68]
+LIGHT_STEPS = [.895, .93, .97, .885, .845, .80, .70, .64, .58, .48, .40, .31]
+LIGHT_BASE  = .97
 
 # ---------------------------------------------------------------------------
 # Color math
@@ -98,61 +96,88 @@ def to_hex(h, s, l):
     r, g, b = colorsys.hls_to_rgb((h % 360)/360, max(0.0, min(1.0, l)), max(0.0, min(1.0, s)))
     return '#' + ''.join(f'{round(v*255):02X}' for v in (r, g, b))
 
+def _oklch_linear(L, C, H):
+    a, b = C * math.cos(math.radians(H)), C * math.sin(math.radians(H))
+    l = (L + .3963377774*a + .2158037573*b) ** 3
+    m = (L - .1055613458*a - .0638541728*b) ** 3
+    s = (L - .0894841775*a - 1.291485548*b) ** 3
+    return (4.0767416621*l - 3.3077115913*m + .2309699292*s,
+            -1.2684380046*l + 2.6097574011*m - .3413193965*s,
+            -.0041960863*l - .7034186147*m + 1.707614701*s)
+
+def _in_gamut(L, C, H):
+    return all(-1e-4 <= v <= 1 + 1e-4 for v in _oklch_linear(L, C, H))
+
+def oklch(L, C, H):
+    """OKLCH to hex, reducing chroma at fixed hue and lightness until it fits sRGB."""
+    if not _in_gamut(L, C, H):
+        lo, hi = 0.0, C
+        for _ in range(24):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if _in_gamut(L, mid, H) else (lo, mid)
+        C = lo
+    def enc(v):
+        v = min(1.0, max(0.0, v))
+        return 12.92 * v if v <= .0031308 else 1.055 * v ** (1/2.4) - .055
+    return '#' + ''.join(f'{math.floor(enc(v) * 255 + .5):02X}' for v in _oklch_linear(L, C, H))
+
 def lum(h):
     c = rgb(h)
     out = 0.0
     for v, w in zip((c['r'], c['g'], c['b']), (0.2126, 0.7152, 0.0722)):
         v /= 255
-        v = v/12.92 if v <= 0.03928 else ((v + 0.055)/1.055) ** 2.4
+        v = v/12.92 if v <= 0.04045 else ((v + 0.055)/1.055) ** 2.4
         out += v * w
     return out
 
-def ratio(a, b):
+def _contrast(a, b):
     l1, l2 = lum(a), lum(b)
-    hi, lo = max(l1, l2), min(l1, l2)
-    return round((hi + 0.05) / (lo + 0.05), 2)
+    return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
 
-def solve_lightness(hue, sat, base, target):
-    """The lightness at (hue, sat) whose contrast on `base` lands nearest `target`.
+def ratio(a, b):
+    return round(_contrast(a, b), 2)
 
-    Contrast is not monotonic in lightness once you cross the base, and the
-    search space is one 8-bit channel deep, so a scan is both exact enough and
-    instant. Ties resolve to the darker candidate, which keeps a light flavor's
-    accents on the ink side of their base rather than flipping to a wash.
+def solve_lightness(C, H, base, target, dark):
+    """The hex at (C, H) that just reaches `target` contrast on `base`.
+
+    Dark seasons take the darkest lightness that clears the target, light
+    seasons the lightest, so every accent sits right on the line rather than
+    overshooting it.
     """
-    best, best_delta = 0.5, float('inf')
-    for step in range(1, 1000):
-        l = step / 1000
-        delta = abs(ratio(to_hex(hue, sat, l), base) - target)
-        if delta < best_delta:
-            best, best_delta = l, delta
-    return best
+    lo, hi = (.45, .97) if dark else (.2, .8)
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        ok = _contrast(oklch(mid, C, H), base) >= target
+        if dark:
+            lo, hi = (lo, mid) if ok else (mid, hi)
+        else:
+            lo, hi = (mid, hi) if ok else (lo, mid)
+    return oklch(hi if dark else lo, C, H)
 
 # ---------------------------------------------------------------------------
 # Derivation
 # ---------------------------------------------------------------------------
 
-def derive_neutrals(ref, spec):
-    """Rotate a reference ramp onto a new hue, holding every lightness step."""
-    if spec is None:
-        return {n: ref[n] for n in NEUTRALS}
-    return {n: to_hex(spec['hue'], min(hsl(ref[n])['s'] * spec['sat'], 1.0), hsl(ref[n])['l'])
-            for n in NEUTRALS}
+def derive_neutrals(spec, dark):
+    h, c = spec['hue'], spec['chroma']
+    out = {}
+    for i, n in enumerate(RAMP_ORDER):
+        if dark:
+            L = spec['base'] + DARK_STEPS[i]
+            k = .4 if i >= 9 else .65 if i >= 6 else 1
+        else:
+            L = LIGHT_STEPS[i] + (spec.get('base', LIGHT_BASE) - LIGHT_BASE if i <= 2 else 0)
+            k = .85 if i <= 2 else 1.1
+        out[n] = oklch(L, c * k, h)
+    return {n: out[n] for n in NEUTRALS}
 
-# The canonical hue angle for each accent, taken from the light reference and
-# rounded to the degree. Both references were tuned by eye and drift up to 4°
-# from each other on a given token; snapping every season to one angle is what
-# lets the hue lock be stated as a fact rather than an approximation. The shift
-# it applies to the dark reference is well under a perceptible step.
-HUES = {a: round(hsl(REFERENCE['light'][a])['h']) for a in ACCENTS}
-
-def derive_accents(ref, neutrals, family):
-    """Re-saturate each accent, holding its hue and its contrast on base."""
+def derive_accents(neutrals, family, dark):
     out = {}
     for a in ACCENTS:
-        sat = min(hsl(ref[a])['s'] * (BOOST if a in family else DAMP), SAT_CEILING)
-        target = ratio(ref[a], ref['base'])
-        out[a] = to_hex(HUES[a], sat, solve_lightness(HUES[a], sat, neutrals['base'], target))
+        C = CHROMA[a] * (BOOST if a in family else DAMP)
+        if not dark:
+            C = min(C * LIGHT_CHROMA, CHROMA_CEILING)
+        out[a] = solve_lightness(C, HUES[a], neutrals['base'], TARGET['dark' if dark else 'light'], dark)
     return out
 
 def derive_ansi(colors, dark):
@@ -161,7 +186,7 @@ def derive_ansi(colors, dark):
         'black':   'surface1' if dark else 'subtext1',
         'red':     'clay',   'green':   'fern',
         'yellow':  'amber',  'blue':    'slate',
-        'magenta': 'chokeberry', 'cyan': 'creek',
+        'magenta': 'elderberry', 'cyan': 'creek',
         'white':   'subtext1' if dark else 'overlay1',
     }
     # Neutral ends step to the adjacent ramp rung rather than being lifted, so
@@ -183,9 +208,8 @@ def derive_ansi(colors, dark):
 
 FLAVORS = {}
 for key, season in SEASONS.items():
-    ref = REFERENCE['dark' if season['dark'] else 'light']
-    neutrals = derive_neutrals(ref, season['neutrals'])
-    accents = derive_accents(ref, neutrals, season['family'])
+    neutrals = derive_neutrals(season['neutrals'], season['dark'])
+    accents = derive_accents(neutrals, season['family'], season['dark'])
     colors = {**accents, **neutrals}
     FLAVORS[key] = {**season, 'colors': colors, 'ansi': derive_ansi(colors, season['dark'])}
 
@@ -325,7 +349,7 @@ SYNTAX_ROLES = [
     ('creek',      'Operators, builtins, escape sequences'),
     ('slate',      'Properties, parameters, fields, JSON keys'),
     ('clay',       'Keywords, storage'),
-    ('chokeberry', 'Constants, enum members, decorators, annotations'),
+    ('elderberry', 'Constants, enum members, decorators, annotations'),
     ('overlay1',   'Comments, doc blocks'),
     ('subtext0',   'Punctuation, delimiters'),
     ('text',       'Identifiers, everything unclaimed'),
@@ -339,7 +363,7 @@ UI_ROLES = [
     ('clay',       'Errors, deleted lines, destructive actions'),
     ('creek',      'Selection fill, search highlight, info state'),
     ('slate',      'Secondary links, metadata, breadcrumbs'),
-    ('chokeberry', 'Constants and enum members in UI chrome'),
+    ('elderberry', 'Constants and enum members in UI chrome'),
     ('base',       'Editor and page background'),
     ('mantle',     'Sidebar, gutter, status bar'),
     ('crust',      'Window chrome, deepest recess'),
@@ -350,7 +374,7 @@ UI_ROLES = [
 
 ANSI_FROM = {
     'black':'subtext1 (light) / surface1 (dark)', 'red':'clay', 'green':'fern',
-    'yellow':'amber', 'blue':'slate', 'magenta':'chokeberry', 'cyan':'creek',
+    'yellow':'amber', 'blue':'slate', 'magenta':'elderberry', 'cyan':'creek',
     'white':'overlay1 (light) / subtext1 (dark)',
 }
 
@@ -373,7 +397,7 @@ w('gold-orange every autumn before dropping its needles. A green tree that becom
 w('hero color and then goes bare, which is a palette that changes with the season in')
 w('one word.')
 w('')
-w('No purple, no pink, no electric blue. Nine accents named for things that actually')
+w('No pink, no electric blue. Nine bright accents named for things that actually')
 w('have these colors, over a twelve-step role-named neutral ramp, in two light seasons')
 w('and two dark ones.')
 w('')
@@ -393,21 +417,20 @@ w('So the two axes are mode and warmth, and every combination exists.')
 w('')
 w('## What a season is allowed to change')
 w('')
-w('A season turns exactly one dial on the accents: **saturation**. Two things are held')
+w('A season turns exactly one dial on the accents: **chroma**. Two things are held')
 w('fixed, and holding them is what keeps four palettes from becoming four unrelated')
 w('themes.')
 w('')
-w(f'- **Hue is locked.** A given token sits at one hue angle in all four seasons —')
+w(f'- **Hue is locked.** A given token sits at one OKLCH hue angle in all four seasons:')
 w(f'  `juniper` is {HUES["juniper"]}° in every one of them. The angles are listed in the')
-w('  accent table below and nothing in the derivation is allowed to move them; the')
-w('  only spread you can measure back off the hex is under a degree of 8-bit rounding.')
-w('- **Contrast is locked.** After saturation moves, lightness is solved back until the')
-w("  color lands on its reference ratio against its own season's `base`. A token hits")
-w('  the same measured contrast in every season of its mode, so no season is the one')
-w('  where the strings got hard to read.')
+w('  accent table below, and nothing in the derivation is allowed to move them.')
+w('- **Contrast is locked.** After chroma moves, lightness is solved until the color')
+w(f"  just reaches its mode's target against its own season's `base`: {TARGET['light']}:1 in the light")
+w(f"  seasons and {TARGET['dark']}:1 in the dark ones. Every accent hits the same contrast, so no")
+w('  season is the one where the strings got hard to read.')
 w('')
-w(f'Accents in a season\'s family are pushed to {BOOST}× saturation and everything else is')
-w(f'pulled to {DAMP}×, capped at {SAT_CEILING}. That is the whole mechanism. Winter reads green')
+w(f'Accents in a season\'s family are pushed to {BOOST}× their reference chroma and everything')
+w(f'else is pulled to {DAMP}×. That is the whole mechanism. Winter reads green')
 w('because its greens are vivid and its warms are muted, not because anything was')
 w('recolored or reassigned.')
 w('')
@@ -418,25 +441,22 @@ for k, f in ORDERED:
     rest = ', '.join(f'`{a}`' for a in ACCENTS if a not in f['family'])
     w(f"| {f['name']} | {fam} | {rest} |")
 w('')
-w('The neutrals move too, but by hue rather than by saturation: Fall rotates the dark')
-w('ramp from forest green onto a warm brown, Spring rotates the light ramp from warm')
-w('white onto a green-tinted one. Winter and Summer keep their reference ramps unchanged.')
-w('Every lightness step is preserved in the rotation, so the ramps stay interchangeable.')
+w('Each season also tints its own neutral ramp with an OKLCH hue and chroma: mint for')
+w('Spring, a sunbleached white for Summer, warm bark for Fall and a blue-spruce night for')
+w('Winter. The lightness steps are shared within a mode, so the ramps stay')
+w('interchangeable.')
 w('')
 w('## Accents')
 w('')
-w('Δ is the reference contrast against `base`. Both seasons of a mode are solved back to')
-w('it, so they match to within hex rounding — the per-season measured values are in')
-w('`palette.json` as `contrastOnBase`.')
+w(f'Hue is the OKLCH angle and C is the reference chroma. Every accent is solved to')
+w(f"{TARGET['light']}:1 on the light seasons' `base` and {TARGET['dark']}:1 on the dark ones'. The measured")
+w('values are in `palette.json` as `contrastOnBase`.')
 w('')
-w('| Token | Hue | Spring | Summer | Δ light | Fall | Winter | Δ dark |')
-w('| --- | --- | --- | --- | --- | --- | --- | --- |')
+w('| Token | Hue | C | Spring | Summer | Fall | Winter |')
+w('| --- | --- | --- | --- | --- | --- | --- |')
 for a in ACCENTS:
-    hue = HUES[a]
-    dl = ratio(REFERENCE['light'][a], REFERENCE['light']['base'])
-    dd = ratio(REFERENCE['dark'][a], REFERENCE['dark']['base'])
-    w(f"| `{a}` | {hue}° | `{hx('spring',a)}` | `{hx('summer',a)}` | {dl}:1 "
-      f"| `{hx('fall',a)}` | `{hx('winter',a)}` | {dd}:1 |")
+    w(f"| `{a}` | {HUES[a]}° | {CHROMA[a]} | `{hx('spring',a)}` | `{hx('summer',a)}` "
+      f"| `{hx('fall',a)}` | `{hx('winter',a)}` |")
 w('')
 w('## Neutrals')
 w('')
@@ -498,8 +518,9 @@ for k, f in ORDERED:
     w('')
 w('## ANSI 16')
 w('')
-w('All sixteen slots map to real palette tokens. `chokeberry` exists because ANSI')
-w('demands a magenta and the original eight accents had no honest answer for it.')
+w('All sixteen slots map to real palette tokens. `elderberry` exists because ANSI')
+w('demands a magenta, and the original eight accents had no honest answer for it. It')
+w('is a blue-violet rather than a pink.')
 w('')
 w('| Slot | Code | Spring | Summer | Fall | Winter | From |')
 w('| --- | --- | --- | --- | --- | --- | --- |')
@@ -598,6 +619,7 @@ w('python3 assets/build.py')
 w('python3 sublime-text/build.py')
 w('python3 ghostty/build.py')
 w('python3 slack/build.py')
+w('python3 rex/build.py')
 w('```')
 w('')
 w('`gen.py` runs first because the previews and every port build read the')
@@ -607,22 +629,22 @@ w('No dependencies beyond the Python standard library.')
 w('')
 w('## Notes on the design')
 w('')
-w('- **Only two flavors were ever chosen by eye.** One dark reference and one light')
-w('  reference, twenty-one colors each. All four seasons are derived from those two, so')
-w('  a retune is a change to one saturation multiplier rather than to thirty-six hex')
-w('  values, and the hue lock cannot quietly break.')
+w('- **No hex is chosen by eye.** Each accent is a hue and a chroma, and each season')
+w('  is a ramp hue, a ramp chroma and a family. Every hex value is derived from those,')
+w('  so a retune changes one number rather than thirty-six colors, and the hue lock')
+w('  cannot quietly break.')
 w('- **Contrast is measured, not assumed.** Every accent carries its ratio against its')
-w('  own season\'s `base`. The light seasons span roughly 4.5–5.6:1 and the dark ones')
-w('  5.5–8.6:1 — light is inherently flatter, which is a property of dark accents on a')
-w('  light ground rather than an oversight.')
-w('- **Saturation, not reassignment, carries the season.** It would have been easier to')
+w(f"  own season's `base`, and lands on {TARGET['light']}:1 in light and {TARGET['dark']}:1 in dark. Light is")
+w('  lower because dark ink on a light ground reads flatter than the same hue glowing')
+w('  on a dark one, so it needs less margin to read as clearly.')
+w('- **Chroma, not reassignment, carries the season.** It would have been easier to')
 w('  make Winter green by pointing the string color at `juniper`. That breaks muscle')
 w('  memory across seasons for no gain, so the role tables are identical everywhere and')
 w('  the palette itself does the work.')
 w(f'- **JSON keys map to `slate`, not `moss`.** `moss` and `fern` sit {HUES["fern"] - HUES["moss"]}° apart, which is')
 w('  fine in prose and not fine in JSON, where keys and string values alternate on every')
 w('  line. Fixed by role assignment rather than by moving hues.')
-w('- **`amber` does numbers and warnings only.** Constants moved to `chokeberry` when it')
+w('- **`amber` does numbers and warnings only.** Constants moved to `elderberry` when it')
 w('  joined, so no token carries three unrelated meanings.')
 w('')
 w('## License')
