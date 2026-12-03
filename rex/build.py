@@ -63,16 +63,20 @@ def build(flavor):
         f"# {flavor['emoji']} https://github.com/buckleypaul/tamarack-theme",
         '',
     ]
+    # Values are written as bare rrggbb, without the '#'. Rex's importer treats
+    # '#' as the start of a comment anywhere on a line, so '#rrggbb' reads as an
+    # empty value and the import fails on every color. Ghostty accepts both forms.
+    bare = lambda h: h.lstrip('#').lower()
     codes = {}
     for slot in SLOTS:
         for variant in ('normal', 'bright'):
             entry = ansi[slot][variant]
-            codes[entry['code']] = entry['hex'].lower()
+            codes[entry['code']] = bare(entry['hex'])
     for code in range(16):
         lines.append(f'palette = {code}={codes[code]}')
     lines.append('')
     for key, value in CHROME:
-        lines.append(f'{key} = {resolve(value, hexes).lower()}')
+        lines.append(f'{key} = {bare(resolve(value, hexes))}')
     return '\n'.join(lines) + '\n'
 
 
