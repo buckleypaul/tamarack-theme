@@ -10,8 +10,8 @@ season:
 | `Tamarack Fall.sublime-color-scheme` | Fall | dark | `ember` |
 | `Tamarack Winter.sublime-color-scheme` | Winter | dark | `juniper` |
 
-Winter and Spring are the showcase pair — the default dark and the default
-light. Summer and Fall are the warm siblings on either side.
+Winter and Summer are the recommended pair for Sublime — the default dark and
+the default light. Spring and Fall are the alternates on either side.
 
 All four are plain JSON. Sublime's format tolerates `//` comments and trailing
 commas; these files use neither, so any JSON parser can read them.
@@ -52,12 +52,12 @@ To follow the system light/dark setting, put this in your user settings:
 ```json
 {
     "color_scheme": "auto",
-    "light_color_scheme": "Tamarack Spring.sublime-color-scheme",
+    "light_color_scheme": "Tamarack Summer.sublime-color-scheme",
     "dark_color_scheme": "Tamarack Winter.sublime-color-scheme"
 }
 ```
 
-Swap in `Tamarack Summer` and `Tamarack Fall` for the warmer pairing.
+Swap in `Tamarack Spring` or `Tamarack Fall` for the other pairings.
 
 ## Rebuilding
 
